@@ -1,0 +1,39 @@
+---
+const pathWithoutBase =
+  Astro.url.pathname.replace(/^\/demo03(?=\/|$)/, '') || '/';
+const isIndonesian = /^\/id(?:\/|$)/.test(pathWithoutBase);
+const routeWithoutLocale =
+  pathWithoutBase.replace(/^\/(?:id|fr)(?=\/|$)/, '') || '/';
+const englishUrl = routeWithoutLocale;
+const indonesianUrl =
+  routeWithoutLocale === '/' ? '/id' : `/id${routeWithoutLocale}`;
+
+const baseClass =
+  'rounded-md px-2 py-1 text-sm font-medium ring-zinc-500 outline-hidden transition duration-300 focus-visible:ring-3 dark:ring-zinc-200';
+const activeClass = 'bg-yellow-400 text-neutral-900';
+const inactiveClass =
+  'text-neutral-600 hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-700';
+---
+
+<nav
+  class="inline-flex items-center rounded-lg border border-neutral-300 p-1 dark:border-neutral-700"
+  aria-label="Pilihan bahasa / Language selection"
+>
+  <a
+    href={indonesianUrl}
+    data-astro-prefetch
+    aria-current={isIndonesian ? 'page' : undefined}
+    class:list={[baseClass, isIndonesian ? activeClass : inactiveClass]}
+  >
+    Indonesia
+  </a>
+  <span class="px-1 text-neutral-400" aria-hidden="true">|</span>
+  <a
+    href={englishUrl}
+    data-astro-prefetch
+    aria-current={!isIndonesian ? 'page' : undefined}
+    class:list={[baseClass, !isIndonesian ? activeClass : inactiveClass]}
+  >
+    English
+  </a>
+</nav>
