@@ -12,8 +12,14 @@ import LanguagePicker from '@components/ui/LanguagePicker.astro';
 // Select the correct translation based on the page's lang prop:
 const pathname = Astro.url.pathname.replace(/^\/demo03(?=\/|$)/, '') || '/';
 const isIndonesian = pathname === '/id' || pathname.startsWith('/id/');
-const strings = Astro.currentLocale === 'fr' ? frStrings : isIndonesian ? idStrings : enStrings;
-const homeUrl = Astro.currentLocale === 'fr' ? '/fr' : isIndonesian ? '/id' : '/';
+const strings =
+  Astro.currentLocale === 'fr'
+    ? frStrings
+    : isIndonesian
+      ? idStrings
+      : enStrings;
+const homeUrl =
+  Astro.currentLocale === 'fr' ? '/fr' : isIndonesian ? '/id' : '/';
 ---
 
 {/* Main header component */}
