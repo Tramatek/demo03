@@ -12,8 +12,10 @@ export function getMarketingLocale(
   currentLocale?: string | undefined
 ): MarketingLocale {
   const normalizedPath = pathname.replace(/^\/demo03(?=\/|$)/, '') || '/';
-  if (normalizedPath === '/id' || normalizedPath.startsWith('/id/')) return 'id';
-  if (normalizedPath === '/fr' || normalizedPath.startsWith('/fr/')) return 'fr';
+  if (normalizedPath === '/id' || normalizedPath.startsWith('/id/'))
+    return 'id';
+  if (normalizedPath === '/fr' || normalizedPath.startsWith('/fr/'))
+    return 'fr';
   if (currentLocale === 'id') return 'id';
   if (currentLocale === 'fr') return 'fr';
   return 'en';
