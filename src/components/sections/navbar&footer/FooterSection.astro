@@ -8,7 +8,8 @@ import BrandLogo from '@components/BrandLogo.astro';
 import { getMarketingLocale } from '@utils/locale';
 
 const locale = getMarketingLocale(Astro.url.pathname, Astro.currentLocale);
-const strings = locale === 'fr' ? frStrings : locale === 'id' ? idStrings : enStrings;
+const strings =
+  locale === 'fr' ? frStrings : locale === 'id' ? idStrings : enStrings;
 
 const sectionThreeTitle: string =
   locale === 'fr' ? 'Rester à jour' : 'Stay up to date';
@@ -73,6 +74,5 @@ const newsletterDemoMessage =
         </form>
       </div>
     </div>
-
   </div>
 </footer>
