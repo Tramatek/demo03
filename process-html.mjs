@@ -8,7 +8,11 @@ function addBasePathToRootUrls(html) {
   return html.replace(
     /\b(href|src|action)=(['"])(\/[^'"]*)\2/g,
     (match, attribute, quote, url) => {
-      if (url.startsWith('//') || url === basePath || url.startsWith(`${basePath}/`)) {
+      if (
+        url.startsWith('//') ||
+        url === basePath ||
+        url.startsWith(`${basePath}/`)
+      ) {
         return match;
       }
 
